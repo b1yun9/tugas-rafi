@@ -1,0 +1,193 @@
+{
+  "lab_info": {
+    "nama_lab": "Lab Infrastruktur Jaringan & Server TKJ",
+    "institusi": "SMK Bidang Keahlian Teknik Komputer & Jaringan",
+    "penanggung_jawab": "Muhammad Rafi",
+    "absen": "22",
+    "kelas": "12 TKJ 2",
+    "tahun_ajaran": "2025/2026",
+    "terakhir_update": "2026-11-29"
+  },
+  "inventaris": [
+    {
+      "id": "TKJ-RTR-001",
+      "nama": "MikroTik RouterBoard RB750Gr3 (hEX)",
+      "kategori": "Router & Gateway",
+      "merk": "MikroTik",
+      "rak_meja": "Rak Server A-01",
+      "tahun": 2023,
+      "kondisi": "Baik",
+      "jumlah": 8,
+      "satuan": "Unit",
+      "keterangan": "Router utama praktik routing dinamis OSPF & BGP siswa kelas XII"
+    },
+    {
+      "id": "TKJ-RTR-002",
+      "nama": "MikroTik RB450Gx4 Gigabit Router",
+      "kategori": "Router & Gateway",
+      "merk": "MikroTik",
+      "rak_meja": "Meja Praktik 01",
+      "tahun": 2022,
+      "kondisi": "Baik",
+      "jumlah": 4,
+      "satuan": "Unit",
+      "keterangan": "Praktik Hotspot Gateway & Queues Bandwidth Management"
+    },
+    {
+      "id": "TKJ-SWT-001",
+      "nama": "Cisco Catalyst 2960 Series 24-Port",
+      "kategori": "Switch & Hub",
+      "merk": "Cisco",
+      "rak_meja": "Rak Switch B-01",
+      "tahun": 2021,
+      "kondisi": "Baik",
+      "jumlah": 3,
+      "satuan": "Unit",
+      "keterangan": "Manageable Switch L2 untuk konfigurasi VLAN & Trunking 802.1Q"
+    },
+    {
+      "id": "TKJ-SWT-002",
+      "nama": "Cisco Catalyst 3560G Multilayer Switch",
+      "kategori": "Switch & Hub",
+      "merk": "Cisco",
+      "rak_meja": "Rak Switch B-02",
+      "tahun": 2020,
+      "kondisi": "Rusak Ringan",
+      "jumlah": 2,
+      "satuan": "Unit",
+      "keterangan": "Port Gigabit 1-4 off, inter-VLAN routing aktif normal di port 5-24"
+    },
+    {
+      "id": "TKJ-SWT-003",
+      "nama": "Ruijie Reyee RG-ES205GC-P PoE Switch",
+      "kategori": "Switch & Hub",
+      "merk": "Ruijie",
+      "rak_meja": "Rak Server A-02",
+      "tahun": 2024,
+      "kondisi": "Baik",
+      "jumlah": 5,
+      "satuan": "Unit",
+      "keterangan": "Switch PoE Gigabit Cloud Managed untuk supply daya Access Point"
+    },
+    {
+      "id": "TKJ-SRV-001",
+      "nama": "Server Dell PowerEdge R440 1U Rackmount",
+      "kategori": "Server & Storage",
+      "merk": "Dell",
+      "rak_meja": "Rak Server A-01",
+      "tahun": 2022,
+      "kondisi": "Baik",
+      "jumlah": 2,
+      "satuan": "Unit",
+      "keterangan": "Hypervisor Proxmox VE untuk lab virtualisasi Debian & Windows Server"
+    },
+    {
+      "id": "TKJ-SRV-002",
+      "nama": "Server HP ProLiant DL380 Gen9 2U",
+      "kategori": "Server & Storage",
+      "merk": "HP",
+      "rak_meja": "Rak Server A-01",
+      "tahun": 2019,
+      "kondisi": "Rusak Ringan",
+      "jumlah": 1,
+      "satuan": "Unit",
+      "keterangan": "Fan redundant 3 bunyi keras, operasional sistem web server normal"
+    },
+    {
+      "id": "TKJ-WRL-001",
+      "nama": "Ubiquiti UniFi AP AC LR Long Range",
+      "kategori": "Wireless & AP",
+      "merk": "Ubiquiti",
+      "rak_meja": "Plafon Lab Jaringan",
+      "tahun": 2023,
+      "kondisi": "Baik",
+      "jumlah": 4,
+      "satuan": "Unit",
+      "keterangan": "Dual-Band 2.4GHz & 5GHz terhubung ke controller UniFi"
+    },
+    {
+      "id": "TKJ-WRL-002",
+      "nama": "MikroTik SXTsq 5 ac Outdoor PtP",
+      "kategori": "Wireless & AP",
+      "merk": "MikroTik",
+      "rak_meja": "Rak Antena Outdoor",
+      "tahun": 2021,
+      "kondisi": "Rusak Berat",
+      "jumlah": 2,
+      "satuan": "Unit",
+      "keterangan": "Modul ethernet terbakar kena induksi petir, tidak terdeteksi Winbox"
+    },
+    {
+      "id": "TKJ-WRL-003",
+      "nama": "MikroTik hAP ac2 Dual-Concurrent AP",
+      "kategori": "Wireless & AP",
+      "merk": "MikroTik",
+      "rak_meja": "Meja Praktik 02",
+      "tahun": 2023,
+      "kondisi": "Baik",
+      "jumlah": 6,
+      "satuan": "Unit",
+      "keterangan": "Routerboard Wi-Fi meja praktik siswa materi Keamanan Jaringan"
+    },
+    {
+      "id": "TKJ-FBR-001",
+      "nama": "Fusion Splicer Fiber Optik Swift KF4",
+      "kategori": "Fiber Optik & Splicing",
+      "merk": "Ilsintech",
+      "rak_meja": "Lemari Fiber Optik",
+      "tahun": 2023,
+      "kondisi": "Baik",
+      "jumlah": 2,
+      "satuan": "Unit",
+      "keterangan": "Alat sambung core fiber optik presisi tinggi lengkap cleaver & stripper"
+    },
+    {
+      "id": "TKJ-FBR-002",
+      "nama": "Optical Time Domain Reflectometer (OTDR)",
+      "kategori": "Fiber Optik & Splicing",
+      "merk": "Anritsu",
+      "rak_meja": "Lemari Fiber Optik",
+      "tahun": 2022,
+      "kondisi": "Baik",
+      "jumlah": 1,
+      "satuan": "Unit",
+      "keterangan": "Pengukur redaman dan deteksi titik putus kabel FO indoor/outdoor"
+    },
+    {
+      "id": "TKJ-TLS-001",
+      "nama": "Tang Crimping RJ45 & RJ11 Pro'sKit 808",
+      "kategori": "Tools & Testing",
+      "merk": "Pro'sKit",
+      "rak_meja": "Meja Toolset A",
+      "tahun": 2024,
+      "kondisi": "Baik",
+      "jumlah": 12,
+      "satuan": "Pcs",
+      "keterangan": "Tang crimping kabel UTP Cat5e/Cat6 dengan pemotong & pengupas presisi"
+    },
+    {
+      "id": "TKJ-TLS-002",
+      "nama": "Digital Cable Tester LAN RJ45 & BNC",
+      "kategori": "Tools & Testing",
+      "merk": "Noyafa",
+      "rak_meja": "Meja Toolset B",
+      "tahun": 2023,
+      "kondisi": "Baik",
+      "jumlah": 8,
+      "satuan": "Pcs",
+      "keterangan": "Tester urutan pin straight / cross & deteksi pin open/short circuit"
+    },
+    {
+      "id": "TKJ-PC-001",
+      "nama": "PC Workstation Lab Siswa Core i5 10th Gen",
+      "kategori": "Komputer & Periferal",
+      "merk": "Asus",
+      "rak_meja": "Meja Siswa 01-18",
+      "tahun": 2023,
+      "kondisi": "Baik",
+      "jumlah": 18,
+      "satuan": "Unit",
+      "keterangan": "Dual LAN Gigabit, RAM 16GB, SSD 512GB untuk simulasi Cisco Packet Tracer & GNS3"
+    }
+  ]
+}

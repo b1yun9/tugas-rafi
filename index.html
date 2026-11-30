@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Inventaris Lab Jaringan - Muhammad Rafi (12 TKJ 2)</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Favicon from logo-rafi -->
+  <link rel="icon" type="image/png" href="images/favicon-rafi.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/favicon-rafi.png">
+  
+  <!-- Font Awesome 6 Pro / Free CDN for all icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Cyber Dark & Light Mode Stylesheet (Root) -->
+  <link rel="stylesheet" href="style.css?v=20261130-v9">
+</head>
+<body data-theme="dark">
+
+  <!-- =====================================================================
+       INITIAL LOADING SPLASH SCREEN (PRELOADER)
+       ===================================================================== -->
+  <div class="app-preloader" id="appPreloader">
+    <div class="preloader-ambient"></div>
+    <div class="preloader-content">
+      <div class="preloader-logo-ring">
+        <div class="preloader-ring-spinner"></div>
+        <img src="images/logo-rafi.png" alt="Logo Rafi" class="preloader-logo-img">
+      </div>
+      <div class="preloader-title">NetLab TKJ</div>
+      <div class="preloader-subtitle">Muhammad Rafi &bull; 12 TKJ 2</div>
+      
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar-fill" id="preloaderBar"></div>
+      </div>
+      
+      <div class="preloader-status-row">
+        <span id="preloaderStatusText">Inisialisasi sistem...</span>
+        <span class="preloader-percent" id="preloaderPercent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CYBER HEADER & NAVBAR (FULL WIDTH)
+       ===================================================================== -->
+  <header class="cyber-header">
+    <div class="full-width-container">
+      <nav class="navbar">
+        <!-- Brand & Lab Identity -->
+        <div class="brand-section">
+          <div class="brand-logo-hex" title="Muhammad Rafi - TKJ">
+            <img src="images/logo-rafi.png" alt="Logo Rafi" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+          </div>
+          <div class="brand-text">
+            <h1>NetLab <span class="neon-text">TKJ</span></h1>
+            <p>
+              <span id="labNameDisplay">Lab Jaringan & Komputer</span>
+              <span class="status-indicator">
+                <span class="pulse-dot"></span> Online
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Student Identity Badge -->
+        <div class="student-badge-wrap">
+          <div class="student-avatar" title="Muhammad Rafi">MR</div>
+          <div class="student-info">
+            <div class="student-name">Muhammad Rafi</div>
+            <div class="student-meta">Absen 22 &bull; 12 TKJ 2</div>
+          </div>
+        </div>
+
+        <!-- Global Quick Actions & Theme Switcher -->
+        <div class="nav-actions">
+          <button id="btnThemeToggle" class="btn-theme-toggle" title="Ganti Tema (Dark/Light)">
+            <i class="fa-solid fa-sun" id="themeIcon"></i>
+          </button>
+
+          <button id="btnResetDefault" class="btn btn-cyber-outline btn-sm" title="Kembalikan data ke 15 item awal default">
+            <i class="fa-solid fa-rotate-left"></i> Reset (15)
+          </button>
+          
+          <button id="btnExportJson" class="btn btn-cyber-outline btn-sm" title="Unduh data JSON mentah">
+            <i class="fa-solid fa-file-code"></i> JSON
+          </button>
+
+          <button id="btnExportExcel" class="btn btn-cyber-outline btn-sm" title="Unduh Laporan Tabel Microsoft Excel (.xls) Rapi & Bergaris">
+            <i class="fa-solid fa-file-excel" style="color: #10b981;"></i> Excel
+          </button>
+
+          <button id="btnExportCsv" class="btn btn-cyber-outline btn-sm" title="Unduh Data CSV (.csv) Rapi Kolom">
+            <i class="fa-solid fa-file-csv" style="color: #06b6d4;"></i> CSV
+          </button>
+
+          <button id="btnOpenAddModal" class="btn btn-cyber-primary" title="Tambah perangkat baru">
+            <i class="fa-solid fa-plus"></i> Tambah
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT WRAPPER (FULL WIDTH DESKTOP & LAPTOP)
+       ===================================================================== -->
+  <main class="dashboard-wrapper">
+    <div class="full-width-container">
+      
+      <!-- STATISTIK DASHBOARD (MINIMALIS & RINGKAS) -->
+      <section class="stats-grid">
+        <!-- Card 1: Total Aset -->
+        <div class="stat-card">
+          <div class="stat-header">
+            <span class="stat-title">Total Perangkat</span>
+            <div class="stat-icon">
+              <i class="fa-solid fa-server"></i>
+            </div>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" id="statTotalItems">15</div>
+            <div class="stat-badge" id="statTotalUnits">0 Unit</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Kondisi Baik -->
+        <div class="stat-card card-green">
+          <div class="stat-header">
+            <span class="stat-title">Kondisi Baik</span>
+            <div class="stat-icon">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" id="statGoodCount">0</div>
+            <div class="stat-badge" id="statGoodPercent">0%</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Rusak Ringan -->
+        <div class="stat-card card-amber">
+          <div class="stat-header">
+            <span class="stat-title">Rusak Ringan</span>
+            <div class="stat-icon">
+              <i class="fa-solid fa-wrench"></i>
+            </div>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" id="statWarningCount">0</div>
+            <div class="stat-badge" id="statWarningPercent">0%</div>
+          </div>
+        </div>
+
+        <!-- Card 4: Rusak Berat -->
+        <div class="stat-card card-red">
+          <div class="stat-header">
+            <span class="stat-title">Rusak Berat</span>
+            <div class="stat-icon">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+          </div>
+          <div class="stat-body">
+            <div class="stat-value" id="statDangerCount">0</div>
+            <div class="stat-badge" id="statDangerPercent">0%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESS BAR KONDISI (RINGKAS & BERSIH) -->
+      <section class="condition-progress-card">
+        <div class="progress-header-row">
+          <div class="progress-title-wrap">
+            <div class="progress-title">
+              <i class="fa-solid fa-chart-pie" style="color: var(--primary);"></i>
+              Status Kelaikan
+            </div>
+          </div>
+          <div class="progress-legends">
+            <div class="legend-item">
+              <span class="legend-color good"></span>
+              <span>Baik <strong id="legendGood">0%</strong></span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color warning"></span>
+              <span>Rusak Ringan <strong id="legendWarning">0%</strong></span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color danger"></span>
+              <span>Rusak Berat <strong id="legendDanger">0%</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Segmented Condition Progress Bar -->
+        <div class="multi-progress-track">
+          <div id="barGood" class="progress-bar-segment seg-good" style="width: 0%;" title="Kondisi Baik"></div>
+          <div id="barWarning" class="progress-bar-segment seg-warning" style="width: 0%;" title="Kondisi Rusak Ringan"></div>
+          <div id="barDanger" class="progress-bar-segment seg-danger" style="width: 0%;" title="Kondisi Rusak Berat"></div>
+        </div>
+
+        <div class="progress-footer-stats">
+          <span>Kesiapan Alat: <strong id="readinessScore" style="color: var(--color-success);">0%</strong></span>
+          <span id="syncTimestamp">Tersinkronisasi</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           DAFTAR PERANGKAT (TABEL DATA INTERAKTIF)
+           ===================================================================== -->
+      <section class="table-cyber-section">
+        <!-- Toolbar Kontrol Data -->
+        <div class="table-toolbar">
+          <div class="toolbar-top">
+            <div class="toolbar-title">
+              <h2>Inventaris Perangkat</h2>
+              <span class="count-chip" id="filterCountBadge">15 Perangkat</span>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btnQuickFilterBaik" class="btn btn-cyber-outline btn-sm">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-success); display: inline-block;"></span>
+                Baik
+              </button>
+              <button id="btnQuickFilterRusak" class="btn btn-cyber-outline btn-sm">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--color-warning); display: inline-block;"></span>
+                Bermasalah
+              </button>
+              <button id="btnClearFilters" class="btn btn-cyber-outline btn-sm" title="Hapus semua filter">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter, Kategori, Brand, Rak, & Pencarian -->
+          <div class="toolbar-filters">
+            <!-- Search Bar -->
+            <div class="search-box-wrap">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="searchInput" class="cyber-input search-input" placeholder="Cari nama, brand, ID, lokasi rak...">
+            </div>
+
+            <!-- Filter Kategori -->
+            <select id="filterCategory" class="cyber-select">
+              <option value="">Semua Kategori</option>
+              <option value="Router & Gateway">Router & Gateway</option>
+              <option value="Switch & Hub">Switch & Hub</option>
+              <option value="Server & Storage">Server & Storage</option>
+              <option value="Wireless & AP">Wireless & AP</option>
+              <option value="Fiber Optik & Splicing">Fiber Optik & Splicing</option>
+              <option value="Tools & Testing">Tools & Testing</option>
+              <option value="Komputer & Periferal">Komputer & Periferal</option>
+            </select>
+
+            <!-- Filter Kondisi -->
+            <select id="filterCondition" class="cyber-select">
+              <option value="">Semua Kondisi</option>
+              <option value="Baik">Kondisi Baik</option>
+              <option value="Rusak Ringan">Rusak Ringan</option>
+              <option value="Rusak Berat">Rusak Berat</option>
+            </select>
+
+            <!-- Filter Brand / Merk -->
+            <select id="filterBrand" class="cyber-select">
+              <option value="">Semua Merk</option>
+            </select>
+
+            <!-- Filter Rak / Lokasi -->
+            <select id="filterRack" class="cyber-select">
+              <option value="">Semua Lokasi / Rak</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tabel Data Interaktif Full Width -->
+        <div class="table-responsive">
+          <table class="cyber-table" id="inventoryTable">
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">#</th>
+                <th class="sortable" data-sort="id">ID Aset <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="nama">Nama Perangkat <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="kategori">Kategori <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="merk">Merk <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="rak_meja">Lokasi / Rak <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="tahun">Tahun <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="kondisi">Kondisi <span class="sort-arrow">↕</span></th>
+                <th class="sortable" data-sort="jumlah" style="text-align: right;">Jumlah <span class="sort-arrow">↕</span></th>
+                <th style="text-align: center; width: 100px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody">
+              <!-- Rendered dynamically by JavaScript -->
+            </tbody>
+          </table>
+
+          <!-- Empty State (Jika filter tidak menghasilkan data) -->
+          <div id="tableEmptyState" class="table-empty-state" style="display: none;">
+            <div class="empty-icon">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="empty-title">Tidak Ada Data Ditemukan</div>
+            <p>Silakan sesuaikan kata kunci pencarian atau reset filter untuk menampilkan data.</p>
+            <button id="btnEmptyReset" class="btn btn-cyber-outline btn-sm" style="margin-top: 1rem;">
+              <i class="fa-solid fa-rotate-left"></i> Reset Filter Pencarian
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Summary Footer -->
+        <div class="table-footer">
+          <div>
+            <i class="fa-solid fa-table-list"></i> Menampilkan <strong id="showingCount">0</strong> dari <strong id="totalAvailableCount">15</strong> jenis perangkat
+          </div>
+          <div style="font-family: var(--font-mono);">
+            <i class="fa-solid fa-graduation-cap"></i> Jurusan Teknik Komputer & Jaringan (12 TKJ 2)
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       PILIHAN 4A: MODAL POPUP FORM TAMBAH / EDIT PERANGKAT
+       ===================================================================== -->
+  <div class="modal-overlay" id="formModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <h3 id="modalFormTitle">Tambah Perangkat Baru</h3>
+        </div>
+        <button class="modal-close-btn" id="btnCloseModal" title="Tutup Modal">&times;</button>
+      </div>
+
+      <form id="deviceForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            
+            <!-- ID Perangkat -->
+            <div class="form-group">
+              <label class="form-label" for="formId">
+                <span><i class="fa-solid fa-barcode"></i> ID / Kode Aset <span class="required">*</span></span>
+              </label>
+              <div style="display: flex; gap: 0.4rem;">
+                <input type="text" id="formId" class="cyber-input" required placeholder="Contoh: TKJ-RTR-004">
+                <button type="button" id="btnGenId" class="btn btn-cyber-outline btn-sm" title="Otomatis Buat Kode">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Auto
+                </button>
+              </div>
+              <span class="form-input-help">Kode unik identifikasi unit lab</span>
+            </div>
+
+            <!-- Kategori -->
+            <div class="form-group">
+              <label class="form-label" for="formCategory">
+                <span><i class="fa-solid fa-layer-group"></i> Kategori <span class="required">*</span></span>
+              </label>
+              <select id="formCategory" class="cyber-select" style="padding-left: 0.85rem;" required>
+                <option value="">Pilih Kategori...</option>
+                <option value="Router & Gateway">Router & Gateway</option>
+                <option value="Switch & Hub">Switch & Hub</option>
+                <option value="Server & Storage">Server & Storage</option>
+                <option value="Wireless & AP">Wireless & AP</option>
+                <option value="Fiber Optik & Splicing">Fiber Optik & Splicing</option>
+                <option value="Tools & Testing">Tools & Testing</option>
+                <option value="Komputer & Periferal">Komputer & Periferal</option>
+              </select>
+            </div>
+
+            <!-- Nama Alat -->
+            <div class="form-group col-span-2">
+              <label class="form-label" for="formName">
+                <span><i class="fa-solid fa-microchip"></i> Nama Alat / Perangkat <span class="required">*</span></span>
+              </label>
+              <input type="text" id="formName" class="cyber-input" required placeholder="Contoh: MikroTik RouterBoard RB750Gr3">
+            </div>
+
+            <!-- Merk / Brand (Field Pilihan User) -->
+            <div class="form-group">
+              <label class="form-label" for="formBrand">
+                <span><i class="fa-solid fa-tag"></i> Merk / Brand <span class="required">*</span></span>
+              </label>
+              <input type="text" id="formBrand" class="cyber-input" required placeholder="Contoh: MikroTik, Cisco, Ruijie..." list="brandSuggestions">
+              <datalist id="brandSuggestions">
+                <option value="MikroTik">
+                <option value="Cisco">
+                <option value="Ruijie">
+                <option value="Dell">
+                <option value="HP">
+                <option value="Ubiquiti">
+                <option value="TP-Link">
+                <option value="Ilsintech">
+                <option value="Anritsu">
+                <option value="Pro'sKit">
+                <option value="Joinwit">
+                <option value="Noyafa">
+                <option value="Asus">
+              </datalist>
+            </div>
+
+            <!-- Nomor Rak / Meja (Field Pilihan User) -->
+            <div class="form-group">
+              <label class="form-label" for="formRack">
+                <span><i class="fa-solid fa-location-dot"></i> Nomor Rak / Meja <span class="required">*</span></span>
+              </label>
+              <input type="text" id="formRack" class="cyber-input" required placeholder="Contoh: Rak Server A-01, Meja Praktik 02..." list="rackSuggestions">
+              <datalist id="rackSuggestions">
+                <option value="Rak Server A-01">
+                <option value="Rak Server A-02">
+                <option value="Rak Switch B-01">
+                <option value="Rak Switch B-02">
+                <option value="Meja Praktik 01">
+                <option value="Meja Praktik 02">
+                <option value="Meja Praktik 03">
+                <option value="Meja Praktik 04">
+                <option value="Lemari Fiber Optik">
+                <option value="Meja Toolset A">
+                <option value="Meja Toolset B">
+                <option value="Plafon Lab Jaringan">
+              </datalist>
+            </div>
+
+            <!-- Tahun Pengadaan (Field Pilihan User) -->
+            <div class="form-group">
+              <label class="form-label" for="formYear">
+                <span><i class="fa-solid fa-calendar-days"></i> Tahun Pengadaan <span class="required">*</span></span>
+              </label>
+              <input type="number" id="formYear" class="cyber-input" min="2015" max="2030" value="2024" required>
+            </div>
+
+            <!-- Kondisi Alat (Field Wajib) -->
+            <div class="form-group">
+              <label class="form-label" for="formCondition">
+                <span><i class="fa-solid fa-heart-pulse"></i> Kondisi <span class="required">*</span></span>
+              </label>
+              <select id="formCondition" class="cyber-select" style="padding-left: 0.85rem;" required>
+                <option value="Baik">Baik (Siap Pakai)</option>
+                <option value="Rusak Ringan">Rusak Ringan (Perlu Dicek)</option>
+                <option value="Rusak Berat">Rusak Berat (Tidak Operasional)</option>
+              </select>
+            </div>
+
+            <!-- Jumlah & Satuan -->
+            <div class="form-group">
+              <label class="form-label" for="formQty">
+                <span><i class="fa-solid fa-cubes-stacked"></i> Jumlah Unit <span class="required">*</span></span>
+              </label>
+              <input type="number" id="formQty" class="cyber-input" min="1" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="formUnit">
+                <span><i class="fa-solid fa-box-open"></i> Satuan <span class="required">*</span></span>
+              </label>
+              <select id="formUnit" class="cyber-select" style="padding-left: 0.85rem;" required>
+                <option value="Unit">Unit</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Set">Set</option>
+                <option value="Roll">Roll</option>
+                <option value="Box">Box</option>
+              </select>
+            </div>
+
+            <!-- Keterangan / Spesifikasi Singkat -->
+            <div class="form-group col-span-2">
+              <label class="form-label" for="formNotes">
+                <span><i class="fa-solid fa-comment-dots"></i> Keterangan / Spesifikasi</span>
+              </label>
+              <textarea id="formNotes" class="cyber-input" rows="3" placeholder="Deskripsi fungsi alat, catatan kerusakan, atau spesifikasi port..."></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <input type="hidden" id="editOriginalId" value="">
+          <button type="button" class="btn btn-cyber-outline" id="btnCancelModal">
+            <i class="fa-solid fa-xmark"></i> Batal
+          </button>
+          <button type="submit" class="btn btn-cyber-primary" id="btnSubmitForm">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Perangkat
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DETAIL PERANGKAT (QUICK VIEW)
+       ===================================================================== -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <i class="fa-solid fa-circle-info"></i>
+          <h3 id="detailTitle">Detail Perangkat Lab</h3>
+        </div>
+        <button class="modal-close-btn" id="btnCloseDetail" title="Tutup Detail">&times;</button>
+      </div>
+      
+      <div class="modal-body" id="detailBody">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cyber-outline" id="btnCloseDetailBottom">
+          <i class="fa-solid fa-xmark"></i> Tutup
+        </button>
+        <button type="button" class="btn btn-cyber-primary" id="btnEditFromDetail">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Data Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER
+       ===================================================================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- =====================================================================
+       CYBER FOOTER (FULL WIDTH)
+       ===================================================================== -->
+  <footer class="cyber-footer">
+    <div class="full-width-container">
+      <div class="footer-content">
+        <div class="footer-credits">
+          <span><strong>Muhammad Rafi</strong> &bull; Absen 22 &bull; 12 TKJ 2</span>
+        </div>
+        <div class="footer-system-info">
+          <span>NetLab System v2.4</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript Application Logic (Root with Cache Buster) -->
+  <script src="app.js?v=20261130-v9"></script>
+</body>
+</html>
